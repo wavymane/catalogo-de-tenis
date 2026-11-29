@@ -3,7 +3,7 @@ const aliases: Record<string, string[]> = {
   "New Balance": ["NB", "NEW B", "NEW BALANCE"],
   Nike: ["NIKE", "AF1", "FREE METCON", "A BATHING APE"],
   Jordan: ["JORDAN", "RETRO 1"],
-  On: ["ON", "ONRUNNING"],
+  On: ["ON", "ONRUNNING", "CLOUDTEC"],
   Converse: ["CONVERSE"],
   Vans: ["VANS"],
   Timberland: ["TIMBERLAND"],
@@ -14,6 +14,7 @@ const aliases: Record<string, string[]> = {
   "Hugo Boss": ["HUGO BOSS", "HUGO"],
   Puma: ["PUMA"],
   Reebok: ["REEBOK"],
+  "Under Armour": ["BOTA UNDER"],
 };
 
 export function brandFor(model: string): string {
