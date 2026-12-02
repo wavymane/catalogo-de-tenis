@@ -9,7 +9,7 @@ const bodyFont = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const headingFont = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 export const metadata: Metadata = {
-  icons: { icon: { url: "/favicon/Zapatilla deportiva azul marino y menta.png", type: "image/png" } },
+  icons: { icon: { url: "/favicon/Zapatilla deportiva azul marino y menta.png?v=b65011e9", type: "image/png" } },
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
