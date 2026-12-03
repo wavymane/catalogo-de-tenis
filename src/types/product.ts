@@ -5,6 +5,7 @@ export type Product = {
   id: string;
   name: string;
   brand: string;
+  footwearType: "Guayos" | "Tenis" | "Botas";
   image: string;
   colors: { name: string; image: string }[];
   category: Category | null;

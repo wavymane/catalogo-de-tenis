@@ -13,6 +13,14 @@ function displayName(name: string): string {
     .trim();
 }
 
+function footwearTypeFor(name: string, image: string): Product["footwearType"] {
+  // Hay dos fichas «NIKE ZOOM»: solo esta foto corresponde a guayos.
+  if (image.toUpperCase() === "NIKE ZOOM_75000_40-43.JPG") return "Guayos";
+  if (/\b(?:guayos?|f50|predator|mercurial|tiempo)\b/i.test(name) || /^nike colores 889\b/i.test(name)) return "Guayos";
+  if (/\bbotas?\b/i.test(name) || ["TIMBERLAND 447", "JORDAN RETRO1 HIGH"].includes(displayName(name).toUpperCase())) return "Botas";
+  return "Tenis";
+}
+
 function categoryFor(sizes: Set<number>): Category | null {
   const values = [...sizes];
   const women = values.some(size => size >= 36 && size <= 39);
@@ -52,6 +60,7 @@ export async function getProducts(): Promise<Product[]> {
       isNew: additions.has(key),
       name: displayName(name),
       brand: brandFor(name),
+      footwearType: footwearTypeFor(name, image),
       image,
       colors: [],
       category: null,

@@ -46,13 +46,15 @@ export default function ProductGrid({ products }: { products: Product[] }) {
   const terms = searchText(query).trim().split(/\s+/).filter(Boolean);
   const brands = [...new Set(products.map(product => product.brand))].sort((a, b) => a.localeCompare(b, "es"));
   const [order, setOrder] = useState("default");
+  const [footwearType, setFootwearType] = useState("Todos");
   const [onlyNew, setOnlyNew] = useState(false);
   const newCount = products.filter(product => product.isNew).length;
   const availableSizes = (product: Product) => product.variants.filter(v => v.stock > 0).map(v => v.size);
   const sizes = [...new Set(products.flatMap(availableSizes))].sort((a, b) => a - b);
   const visible = products.filter(product => {
     const text = searchText(`${product.name} ${product.brand}`);
-    return (!onlyNew || product.isNew) && terms.every(term => text.includes(term)) && (filter === "Todos" || product.category === filter)
+    return (footwearType === "Todos" || product.footwearType === footwearType)
+      && (!onlyNew || product.isNew) && terms.every(term => text.includes(term)) && (filter === "Todos" || product.category === filter)
       && (!brand || product.brand === brand) && matchesSizes(availableSizes(product), sizeFilter);
   });
   if (order !== "default") visible.sort((a, b) => {
@@ -64,6 +66,14 @@ export default function ProductGrid({ products }: { products: Product[] }) {
       <span className="inline-block rounded-full bg-emerald-100 px-2 py-1 align-middle text-xs font-semibold tracking-normal text-emerald-950">{newCount} {newCount === 1 ? "nuevo" : "nuevos"}</span>
     </h2>
     <FilterBar>
+      <label>Tipo de calzado
+        <select className={selectStyle} value={footwearType} onChange={event => setFootwearType(event.target.value)}>
+          <option>Todos</option>
+          <option>Guayos</option>
+          <option>Tenis</option>
+          <option>Botas</option>
+        </select>
+      </label>
       <SizeFilterControls sizes={sizes} />
       <button type="button" role="switch" aria-checked={onlyNew} aria-controls="resultados"
         onClick={() => setOnlyNew(active => !active)}

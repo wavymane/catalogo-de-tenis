@@ -7,6 +7,8 @@ Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 q
 — La portada Next.js lee las fotos de `public/imagenes/`. `pnpm dev` abre el entorno de desarrollo y `pnpm build` regenera el sitio estático en `out/` al cambiar las fotos.
 
 ## Decisiones (y por qué)
+— «Botas» reconoce la palabra BOTA/BOTAS y dos modelos confirmados: TIMBERLAND 447 y JORDAN RETRO1 HIGH. No clasificar toda una marca ni todos los tenis de caña alta como botas.
+— El filtro «Tipo de calzado» usa `footwearTypeFor`. NIKE COLORES 889 y la foto NIKE ZOOM de 40–43 son guayos confirmados; no extender la excepción a los demás ZOOM. Para guayos futuros, incluir «GUAYO» en el nombre del modelo.
 — El favicon se sirve desde `public/favicon/`; al reemplazarlo, actualizar `metadata.icons` en `src/app/layout.tsx` con los primeros 8 caracteres del SHA-256 del PNG en `?v=` para renovar la caché de la pestaña.
 — `FilterBar` distingue el título «Filtros» (18 px, icono de 20 px) de sus controles. Reaparece bajo la cabecera al subir con un fundido de 300 ms y un recorrido de 12 px; respeta «Reducir movimiento».
 — «Nuevo» señala el último lote de fichas incorporadas. Una ficha que desaparece y reaparece con el mismo modelo y sufijo, pero otro precio o tallas, es una edición, no un alta. El contador es global y el filtro se combina con los demás.
