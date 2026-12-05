@@ -16,6 +16,7 @@ const brandColors: Record<string, string> = {
   "Hugo Boss": "bg-zinc-950",
   Puma: "bg-emerald-800",
   "Under Armour": "bg-sky-900",
+  "Le Coq Sportif": "bg-violet-800",
 };
 
 const categoryColors: Record<Category, string> = {

@@ -15,6 +15,7 @@ const aliases: Record<string, string[]> = {
   Puma: ["PUMA"],
   Reebok: ["REEBOK"],
   "Under Armour": ["BOTA UNDER"],
+  "Le Coq Sportif": ["LECOQ SPORT", "LE COQ SPORTIF"],
 };
 
 export function brandFor(model: string): string {
