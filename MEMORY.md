@@ -3,6 +3,7 @@
 Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 que ya no aporte.
 
 ## Estado actual
+— R1 DUNK LOW 1334 D ahora cubre las tallas 36–44. Se retiraron del inventario NEW BALANCE 9060 1410 y REF 1334.
 — Inventario actualizado: NIKE RETRO1 tiene dos fichas (36–39 y 41–44); JORDAN RETRO1 conserva su propia ficha (40–44).
 — `develop` es la rama fija para todos los cambios y la que se debe seleccionar en Vercel.
 — La portada Next.js lee las fotos de `public/imagenes/`. `pnpm dev` abre el entorno de desarrollo y `pnpm build` regenera el sitio estático en `out/` al cambiar las fotos.
