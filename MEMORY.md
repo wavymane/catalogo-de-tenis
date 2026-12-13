@@ -3,6 +3,7 @@
 Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 que ya no aporte.
 
 ## Estado actual
+— Las 452 fotos tienen color en el nombre. Los duplicados visuales se conservan hasta confirmar su baja; comparar modelo y color sin usar el precio y comprobar las tallas antes de retirar una foto.
 — R1 DUNK LOW 1334 D ahora cubre las tallas 36–44. Se retiraron del inventario NEW BALANCE 9060 1410 y REF 1334.
 — Inventario actualizado: NIKE RETRO1 tiene dos fichas (36–39 y 41–44); JORDAN RETRO1 conserva su propia ficha (40–44).
 — `develop` es la rama fija para todos los cambios y la que se debe seleccionar en Vercel.

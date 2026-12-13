@@ -36,6 +36,19 @@ async function snapshotAt(commit: string) {
   return snapshot(photos.map(file => path.posix.basename(file)));
 }
 
+async function renamedPhotoKeys(older: string, newer?: string) {
+  const changes = await git("diff", "--find-renames=100%", "--diff-filter=R", "--name-status", "-z",
+    older, ...(newer ? [newer] : []), "--", "public/imagenes");
+  const fields = changes.split("\0");
+  const keys = new Map<string, string>();
+  for (let i = 0; i + 2 < fields.length; i += 3) {
+    const before = path.posix.basename(fields[i + 1]);
+    const after = path.posix.basename(fields[i + 2]);
+    if (isPhoto(before) && isPhoto(after)) keys.set(photoDetails(after).key, photoDetails(before).key);
+  }
+  return keys;
+}
+
 export async function latestAdditions(images: string[]): Promise<Set<string>> {
   const current = snapshot(images);
   // Sigue la ficha actual hacia atrás si una edición cambió su clave.
@@ -43,8 +56,11 @@ export async function latestAdditions(images: string[]): Promise<Set<string>> {
   try {
     const log = await git("log", "--first-parent", "--format=%H", "--", "public/imagenes");
     let newer = current;
+    let newerCommit: string | undefined;
     for (const commit of log.trim().split(/\s+/).filter(Boolean)) {
       const older = await snapshotAt(commit);
+      const renamed = [...newer.keys()].some(key => !older.has(key))
+        ? await renamedPhotoKeys(commit, newerCommit) : new Map<string, string>();
       const removed = new Map<string, string[]>();
       for (const [key, identity] of older) {
         if (newer.has(key)) continue;
@@ -56,7 +72,7 @@ export async function latestAdditions(images: string[]): Promise<Set<string>> {
       const added = new Set<string>();
       let hasAdditions = false;
       for (const [key, identity] of newer) {
-        const previous = older.has(key) ? key : removed.get(identity)?.pop();
+        const previous = older.has(key) ? key : renamed.get(key) ?? removed.get(identity)?.pop();
         const currentKey = currentKeys.get(key);
         if (previous !== undefined) {
           if (currentKey !== undefined) previousKeys.set(previous, currentKey);
@@ -68,6 +84,7 @@ export async function latestAdditions(images: string[]): Promise<Set<string>> {
       if (hasAdditions) return added;
       currentKeys = previousKeys;
       newer = older;
+      newerCommit = commit;
     }
     // En un clon superficial no conocemos el lote anterior a la primera revisión visible.
     if ((await git("rev-parse", "--is-shallow-repository")).trim() === "false") {

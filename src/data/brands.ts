@@ -4,6 +4,7 @@ const aliases: Record<string, string[]> = {
   Nike: ["NIKE", "AF1", "FREE METCON", "A BATHING APE", "GUAYO NIKE"],
   Jordan: ["JORDAN", "RETRO 1", "GUAYO JORDAN"],
   On: ["ON", "ONRUNNING", "CLOUDTEC"],
+  Hoka: ["HOKA"],
   Converse: ["CONVERSE"],
   Vans: ["VANS"],
   Timberland: ["TIMBERLAND"],

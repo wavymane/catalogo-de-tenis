@@ -1,4 +1,6 @@
 const palette: Record<string, string> = {
+  "café oscuro": "#49332b", caramelo: "#bb8755", vinotinto: "#70243c",
+  naranja: "#ed792e", dorado: "#c5a245",
   "azul oscuro": "#172d54", beige: "#ddc8a5", rojo: "#ce2536",
   azul: "#3263ac", blanco: "#ffffff", cian: "#00ffff", fucsia: "#e30086", gris: "#929292",
   negro: "#181818", piel: "#ddb996", rosa: "#f4a7c4", salmón: "#fa907d", verde: "#438053",
