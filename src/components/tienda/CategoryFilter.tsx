@@ -32,16 +32,18 @@ export function useCategory() {
   return context;
 }
 
-export default function CategoryFilter() {
+export default function CategoryFilter({ inFilterBar = false }: { inFilterBar?: boolean }) {
   const { filter, setFilter } = useCategory();
   const options: Filter[] = ["Todos", "Mujer", "Hombre", "Unisex", "Niños"];
-  return <select aria-label="Filtrar modelos por categoría" value={filter}
+  const select = <select aria-label={inFilterBar ? undefined : "Filtrar modelos por categoría"} value={filter}
     onChange={event => {
       const next = options.find(option => option === event.target.value);
       if (next) setFilter(next);
-      document.getElementById("modelos")?.scrollIntoView();
+      if (!inFilterBar) document.getElementById("modelos")?.scrollIntoView();
     }}
-    className="absolute top-1/2 right-0.5 -translate-y-1/2 rounded-full border border-neutral-300 bg-white px-2 py-1 text-sm">
+    className={inFilterBar ? "mt-1 block w-full rounded-lg border border-neutral-400 bg-white px-3 py-2" :
+      "absolute top-1/2 right-0.5 -translate-y-1/2 rounded-full border border-neutral-300 bg-white px-2 py-1 text-sm"}>
     {options.map(option => <option key={option}>{option}</option>)}
   </select>;
+  return inFilterBar ? <label>Categoría{select}</label> : select;
 }

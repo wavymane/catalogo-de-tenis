@@ -3,8 +3,12 @@
 Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 que ya no aporte.
 
 ## Estado actual
+— El selector Categoría de la barra de filtros comparte selección con la cabecera: Todos, Mujer, Hombre, Unisex y Niños.
+— El filtro Colores combina tonos de una misma variante con stock; al filtrar por talla, la foto y las opciones de color corresponden a variantes disponibles en esa talla o rango.
+— De las 100 fotos revisadas, 50 tienen modelo identificado y las otras 50 usan `MARCA REF número` con su color. Para asignar marca se revisa el zapato, no la caja: REF 540 muestra Puma sobre una caja Nike; REF 753 y REF 1449 muestran Nike.
+— El lote de 44 fotos (Adidas Fashion, Yeezy 700, ZX, Amiri, Le Coq Sportif, Nike Kyrie, Zoom, Samba y Samba Jane) ya usa `_color-` y conserva precios y tallas. Subir cambios solo cuando el propietario lo pida explícitamente.
 — Se consolidaron 17 grupos del mismo modelo y color, conservando las tallas de todas las fotos del grupo y el precio de la ficha elegida. Jordan Retro 3 1151D, Jordan Retro 3 1156 D y Nike SB Dunk Low Parra 541 H cubren 36–44.
-— R1 DUNK LOW 1334 D ahora cubre las tallas 36–44. Se retiraron del inventario NEW BALANCE 9060 1410 y REF 1334.
+— R1 DUNK LOW 1334 D cubre las tallas 36–44. El propietario confirmó que `R1 DUNK LOW` es Nike y que `AMIRI` se clasifica como marca propia.
 — Inventario actualizado: NIKE RETRO1 tiene dos fichas (36–39 y 41–44); JORDAN RETRO1 conserva su propia ficha (40–44).
 — `develop` es la rama fija para todos los cambios y la que se debe seleccionar en Vercel.
 — La portada Next.js lee las fotos de `public/imagenes/`. `pnpm dev` abre el entorno de desarrollo y `pnpm build` regenera el sitio estático en `out/` al cambiar las fotos.

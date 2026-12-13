@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Product } from "@/types/product";
-import { matchesSizes, useCategory } from "./CategoryFilter";
+import CategoryFilter, { matchesSizes, useCategory } from "./CategoryFilter";
 import SizeFilterControls, { selectStyle } from "./SizeFilterControls";
 import ProductPhoto from "./ProductPhoto";
 import SizeSelector from "./SizeSelector";
@@ -16,8 +16,16 @@ function searchText(text: string) {
   return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }
 
+function colorTones(name: string) {
+  return name.toLocaleLowerCase("es").split(/\s+con\s+/).map(part => {
+    const tone = part.trim();
+    return tone === "cafe" ? "café" : tone;
+  }).filter(Boolean);
+}
+
 function ProductCard({ product }: { product: Product }) {
-  const [color, setColor] = useState(product.colors[0]?.name ?? null);
+  const [chosenColor, setColor] = useState<string | null>(null);
+  const color = product.colors.find(option => option.name === chosenColor)?.name ?? product.colors[0]?.name ?? null;
   const photo = product.colors.find(option => option.name === color)?.image ?? product.image;
   return <article id={`modelo-${product.id}`} tabIndex={-1} className="scroll-mt-32 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
     <div className="relative">
@@ -48,14 +56,26 @@ export default function ProductGrid({ products }: { products: Product[] }) {
   const [order, setOrder] = useState("default");
   const [footwearType, setFootwearType] = useState("Todos");
   const [onlyNew, setOnlyNew] = useState(false);
+  const [selectedTones, setSelectedTones] = useState<string[]>([]);
+  const tones = [...new Set(products.flatMap(product => product.colors.flatMap(option => colorTones(option.name))))]
+    .sort((a, b) => a.localeCompare(b, "es"));
   const newCount = products.filter(product => product.isNew).length;
   const availableSizes = (product: Product) => product.variants.filter(v => v.stock > 0).map(v => v.size);
   const sizes = [...new Set(products.flatMap(availableSizes))].sort((a, b) => a - b);
-  const visible = products.filter(product => {
+  const matchingProducts = products.filter(product => {
     const text = searchText(`${product.name} ${product.brand}`);
     return (footwearType === "Todos" || product.footwearType === footwearType)
       && (!onlyNew || product.isNew) && terms.every(term => text.includes(term)) && (filter === "Todos" || product.category === filter)
       && (!brand || product.brand === brand) && matchesSizes(availableSizes(product), sizeFilter);
+  });
+  const visible = selectedTones.length === 0 ? matchingProducts : matchingProducts.flatMap(product => {
+    const colors = product.colors.filter(option => {
+      const tones = colorTones(option.name);
+      if (!selectedTones.every(tone => tones.includes(tone))) return false;
+      return product.variants.some(variant => variant.color === option.name && variant.stock > 0
+        && matchesSizes([variant.size], sizeFilter));
+    });
+    return colors.length ? [{ ...product, colors }] : [];
   });
   if (order !== "default") visible.sort((a, b) => {
     if (a.price === null || b.price === null) return Number(a.price === null) - Number(b.price === null);
@@ -66,6 +86,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
       <span className="inline-block rounded-full bg-emerald-100 px-2 py-1 align-middle text-xs font-semibold tracking-normal text-emerald-950">{newCount} {newCount === 1 ? "nuevo" : "nuevos"}</span>
     </h2>
     <FilterBar>
+      <CategoryFilter inFilterBar />
       <label>Tipo de calzado
         <select className={selectStyle} value={footwearType} onChange={event => setFootwearType(event.target.value)}>
           <option>Todos</option>
@@ -75,6 +96,22 @@ export default function ProductGrid({ products }: { products: Product[] }) {
         </select>
       </label>
       <SizeFilterControls sizes={sizes} />
+      <fieldset className="max-w-72">
+        <legend>Colores</legend>
+        <select aria-label="Añadir color al filtro" aria-controls="resultados" value="" className={selectStyle}
+          onChange={event => setSelectedTones([...selectedTones, event.target.value])}>
+          <option value="" disabled>{selectedTones.length ? "Añadir otro color" : "Todos los colores"}</option>
+          {tones.filter(tone => !selectedTones.includes(tone)).map(tone =>
+            <option key={tone} value={tone}>{tone[0].toUpperCase() + tone.slice(1)}</option>)}
+        </select>
+        {selectedTones.length > 0 && <div className="mt-1 flex flex-wrap gap-1">
+          {selectedTones.map(tone => <button key={tone} type="button" aria-label={`Quitar color ${tone}`}
+            className="min-h-10 rounded-full border border-neutral-300 px-3 hover:border-neutral-700"
+            onClick={() => setSelectedTones(current => current.filter(value => value !== tone))}>
+            {tone} <span aria-hidden="true">×</span>
+          </button>)}
+        </div>}
+      </fieldset>
       <button type="button" role="switch" aria-checked={onlyNew} aria-controls="resultados"
         onClick={() => setOnlyNew(active => !active)}
         className="group flex min-h-10 cursor-pointer items-center justify-between gap-3 self-end rounded-lg border border-neutral-300 px-3 py-2 text-left font-medium hover:border-neutral-500">
