@@ -3,6 +3,7 @@
 Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 que ya no aporte.
 
 ## Estado actual
+— Se conservaron las ocho fotos de Adidas Fashion Dama con la identificación LK del proveedor y sus colores en una ficha propia. Nike REF 358 H y REF 362 H conservan su referencia y tallas 40–44.
 — El selector Categoría de la barra de filtros comparte selección con la cabecera: Todos, Mujer, Hombre, Unisex y Niños.
 — El filtro Colores combina tonos de una misma variante con stock; al filtrar por talla, la foto y las opciones de color corresponden a variantes disponibles en esa talla o rango.
 — De las 100 fotos revisadas, 50 tienen modelo identificado y las otras 50 usan `MARCA REF número` con su color. Para asignar marca se revisa el zapato, no la caja: REF 540 muestra Puma sobre una caja Nike; REF 753 y REF 1449 muestran Nike.
