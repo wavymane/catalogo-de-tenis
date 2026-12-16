@@ -3,6 +3,7 @@
 Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 que ya no aporte.
 
 ## Estado actual
+— Lote de siete fotos del 16 de diciembre: las referencias 144 D y 425 D quedaron como Alexander McQueen Oversized; Puma 475 H conserva `REF` porque no se confirmó el modelo exacto.
 — Se conservaron las ocho fotos de Adidas Fashion Dama con la identificación LK del proveedor y sus colores en una ficha propia. Nike REF 358 H y REF 362 H conservan su referencia y tallas 40–44.
 — El selector Categoría de la barra de filtros comparte selección con la cabecera: Todos, Mujer, Hombre, Unisex y Niños.
 — El filtro Colores combina tonos de una misma variante con stock; al filtrar por talla, la foto y las opciones de color corresponden a variantes disponibles en esa talla o rango.
