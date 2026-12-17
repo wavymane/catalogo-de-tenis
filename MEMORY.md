@@ -3,6 +3,8 @@
 Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 que ya no aporte.
 
 ## Estado actual
+— Lote del 17 de diciembre: nueve fotos renombradas con color. Vans Hylane tiene solo tallas 39 y 42; se conservaron las dos fotos de New Balance 9060 695 H (36–44 y 40–44).
+— La tienda se llama «A&V H²» y su eslogan es «a tu estilo». Solo el nombre y el eslogan llevan cursiva.
 — Lote de siete fotos del 16 de diciembre: las referencias 144 D y 425 D quedaron como Alexander McQueen Oversized; Puma 475 H conserva `REF` porque no se confirmó el modelo exacto.
 — Se conservaron las ocho fotos de Adidas Fashion Dama con la identificación LK del proveedor y sus colores en una ficha propia. Nike REF 358 H y REF 362 H conservan su referencia y tallas 40–44.
 — El selector Categoría de la barra de filtros comparte selección con la cabecera: Todos, Mujer, Hombre, Unisex y Niños.
@@ -16,6 +18,7 @@ Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 q
 — La portada Next.js lee las fotos de `public/imagenes/`. `pnpm dev` abre el entorno de desarrollo y `pnpm build` regenera el sitio estático en `out/` al cambiar las fotos.
 
 ## Decisiones (y por qué)
+— Por indicación del propietario, `OFF-WHITE` y `OFF WHITE` se clasifican como Nike en este catálogo.
 — El prefijo de inventario `LECOQ SPORT` corresponde a la marca «Le Coq Sportif» en las fichas, la búsqueda y el filtro.
 — «Botas» reconoce la palabra BOTA/BOTAS y dos modelos confirmados: TIMBERLAND 447 y JORDAN RETRO1 HIGH. No clasificar toda una marca ni todos los tenis de caña alta como botas.
 — El filtro «Tipo de calzado» usa `footwearTypeFor`. NIKE COLORES 889 y la foto NIKE ZOOM de 40–43 son guayos confirmados; no extender la excepción a los demás ZOOM. Para guayos futuros, incluir «GUAYO» en el nombre del modelo.
@@ -32,7 +35,7 @@ Memoria del proyecto entre sesiones. Máximo ~v50 líneas: resume o elimina 10 q
 — La talla exacta y el rango EU filtran solo tallas con stock (cualquier coincidencia dentro del rango inclusivo). Al ordenar por precio, los modelos sin precio van al final en ambos sentidos.
 — La guía EU → cm estima la longitud del pie, no la de la plantilla. Usa las tallas numéricas de las fichas y no modifica su stock ni su selección.
 — La portada y las fichas comparten `ProductPhoto`: la foto destacada también abre el visor, en lugar de navegar a la ficha.
-— En móvil, la cabecera coloca el interruptor junto al nombre, los enlaces en la segunda fila y el buscador debajo. En escritorio conserva una sola fila. La primera foto del inventario se usa como destacada en la portada.
+— En móvil, la cabecera coloca el interruptor junto al nombre, los enlaces en la segunda fila y el buscador debajo. En escritorio conserva una sola fila. La portada destaca ADIDAS SUPERMAGMA 1204; si sale del inventario, muestra el primer modelo disponible.
 — `_color-Nombre` agrupa fotos del mismo modelo y precio. NEW BALANCE 1300 tiene dos fichas: 36–39 (cian/blanco, blanco/rosa y blanco/salmón) y «NEW BALANCE 1300 Hombre» 40–44 (negro, azul y gris).
 — Categorías según tallas con stock: <36 niños, 36–39 mujer, 40–44 hombre; si hay tallas de ambos grupos adultos, unisex. Buscador y catálogo comparten la categoría.
 — La apertura con doble clic corresponde al prototipo; la nueva fase será un frontend Next.js con datos locales.

@@ -45,7 +45,10 @@ export default function StoreHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 px-4 py-0.5 sm:flex-nowrap sm:gap-3 sm:py-3">
-        <Link href="/" className="font-semibold tracking-tight" style={{ fontFamily: "var(--font-geist)" }}>Catálogo de tenis</Link>
+        <Link href="/" className="shrink-0 py-1 font-serif italic">
+          <span className="block text-2xl leading-none">A&amp;V H²</span>
+          <span className="block text-sm leading-tight">a tu estilo</span>
+        </Link>
         <ThemePicker />
         <nav aria-label="Principal" className="flex w-full items-center gap-3 text-sm sm:order-2 sm:w-auto">
           <Link href="/#modelos">Explorar</Link><Link href="/#tallas">Guía de tallas</Link>
