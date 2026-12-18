@@ -67,12 +67,14 @@ export async function getProducts(): Promise<Product[]> {
       price: /^\d+$/.test(priceText) ? Number(priceText) : null,
       variants: [],
     };
-    if (color) entry.colors.push({ name: color, image });
-    entry.variants.push(...Array.from({ length: last - first + 1 }, (_, index) => ({
-        size: first + index,
-        color,
-        stock: available.has(first + index) ? 1 : 0,
-      })));
+    if (color && !entry.colors.some(option => option.name === color)) {
+      entry.colors.push({ name: color, image });
+    }
+    for (let size = first; size <= last; size++) {
+      const variant = entry.variants.find(option => option.color === color && option.size === size);
+      if (!variant) entry.variants.push({ size, color, stock: available.has(size) ? 1 : 0 });
+      else if (available.has(size)) variant.stock = 1;
+    }
     entry.category = categoryFor(new Set(entry.variants.filter(v => v.stock > 0).map(v => v.size)));
     products.set(key, entry);
   }
